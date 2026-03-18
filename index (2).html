@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alexandre Valente | Desenvolvedor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+text-align:center;
+padding:40px;
+background:linear-gradient(135deg,#2563eb,#020617);
+}
+
+.profile{
+width:160px;
+height:160px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid white;
+margin-bottom:15px;
+}
+
+section{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+margin-top:20px;
+border-radius:12px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.skills span{
+background:#2563eb;
+padding:8px 14px;
+margin:5px;
+display:inline-block;
+border-radius:6px;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin:8px;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+footer{
+text-align:center;
+padding:20px;
+opacity:.7;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img id="profilePic"
+class="profile"
+src="https://via.placeholder.com/160">
+
+<br>
+
+<input type="file" id="upload" accept="image/*" hidden>
+
+<button onclick="document.getElementById('upload').click()">
+📷 Alterar Foto
+</button>
+
+<h1>Alexandre Valente</h1>
+<p>Desenvolvedor Web | Estudante de Informática</p>
+
+</header>
+
+<section>
+
+<div class="card">
+<h2>🚀 Sobre Mim</h2>
+<p>
+Sou estudante da 13ª classe de Informática apaixonado por tecnologia,
+programação e inteligência artificial.
+Desenvolvo simuladores, bots e websites modernos.
+</p>
+</div>
+
+<div class="card">
+<h2>💻 Habilidades</h2>
+<div class="skills">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>Python</span>
+<span>Node.js</span>
+<span>IA</span>
+<span>Algoritmos</span>
+</div>
+</div>
+
+<div class="card">
+<h2>📂 Projetos</h2>
+<ul>
+<li>Simulador Aviator</li>
+<li>Bot de sinais esportivos</li>
+<li>Assistente Virtual em Python</li>
+<li>Desenvolvimento de Websites</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📞 Contato</h2>
+<p>Email: alexandrevalentealex@gmail.com</p>
+<p>📱 +244 974 607 374</p>
+<p>📱 +244 955 348 906</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Alexandre Valente</p>
+</footer>
+
+<!-- 🔥 SCRIPT FINAL (GUARDA A IMAGEM) -->
+<script>
+
+const upload = document.getElementById("upload");
+const profilePic = document.getElementById("profilePic");
+
+// 🔹 Carregar imagem salva
+const savedImage = localStorage.getItem("profileImage");
+if(savedImage){
+  profilePic.src = savedImage;
+}
+
+// 🔹 Alterar imagem
+upload.addEventListener("change", function(){
+  const file = this.files[0];
+  
+  if(file){
+    const reader = new FileReader();
+    
+    reader.onload = function(e){
+      const imageData = e.target.result;
+      
+      profilePic.src = imageData;
+
+      // Guardar imagem
+      localStorage.setItem("profileImage", imageData);
+    }
+    
+    reader.readAsDataURL(file);
+  }
+});
+
+</script>
+
+</body>
+</html>
